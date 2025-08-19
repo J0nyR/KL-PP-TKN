@@ -4,7 +4,6 @@ import { Syllabus } from "../components/landing/Syllabus";
 import { SubjectRelations } from "../components/landing/SubjectRelations";
 import { LessonPlan } from "../components/landing/LessonPlan";
 import { Resources } from "../components/landing/Resources";
-import { About } from "../components/landing/About";
 import { Footer } from "../components/landing/Footer";
 
 const Index = () => {
@@ -17,7 +16,6 @@ const Index = () => {
         <SubjectRelations />
         <LessonPlan />
         <Resources />
-        <About />
       </main>
       <Footer />
     </div>
