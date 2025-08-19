@@ -23,7 +23,7 @@ const MateriAjar = () => {
           <p className="text-emerald-700">Memastikan kepatuhan terhadap pencegahan polusi lingkungan laut.</p>
         </div>
 
-        <Accordion type="multiple" defaultValue={["item-1"]} className="w-full space-y-4">
+        <Accordion type="multiple" defaultValue={["item-1", "item-2"]} className="w-full space-y-4">
           <AccordionItem value="item-1">
             <AccordionTrigger className="font-semibold text-blue-800 bg-blue-50 hover:bg-blue-100 p-4 rounded-lg text-left">
               4.1.1. PRECAUTIONS TO BE TAKEN TO PREVENT POLLUTION OF THE MARINE ENVIRONMENT REQUIREMENTS
@@ -64,16 +64,45 @@ const MateriAjar = () => {
                 <p className="text-sm text-gray-700 mt-2">Pembuangan minyak diatur sangat ketat. Dari ruang mesin, air bilge hanya boleh dibuang jika telah diproses melalui OWS dan kandungan minyaknya di bawah 15 ppm. Di "Area Khusus" (Special Areas) seperti Laut Mediterania, aturannya lebih ketat lagi, seringkali nol pembuangan.</p>
               </div>
               <div className="bg-gray-50 rounded-lg p-4 ml-4 border-l-4 border-indigo-200">
-                <p className="font-bold text-gray-800">4.1.2.2. Oil Record Book (ORB)</p>
-                <p className="text-sm text-gray-700 mt-2">Ini adalah dokumen legal yang wajib diisi. <strong>Part I</strong> mencatat semua operasi di ruang mesin (pembuangan bilge, sludge, bunkering). <strong>Part II</strong> (untuk kapal tanker) mencatat operasi kargo dan ballast. Setiap entri harus akurat dan ditandatangani, karena ORB akan diperiksa oleh Port State Control.</p>
+                <p className="font-bold text-gray-800 mb-2">4.1.2.2. Oil Record Book (ORB)</p>
+                <p className="text-sm text-gray-700 mt-2">Ini adalah dokumen legal yang wajib diisi dengan cermat. Kesalahan pengisian dapat berakibat denda besar. Terdiri dari dua bagian:</p>
+                <ul className="list-disc list-inside mt-2 text-sm space-y-2">
+                    <li><strong>Part I (Machinery Space Operations):</strong> Untuk semua kapal, mencatat semua operasi terkait minyak di ruang mesin.</li>
+                    <li><strong>Part II (Cargo/Ballast Operations):</strong> Hanya untuk kapal tanker minyak, mencatat operasi muatan dan ballast.</li>
+                </ul>
+                <p className="font-semibold text-sm text-gray-800 mt-3 mb-2">SOP Pengisian Jurnal (ORB):</p>
+                <ul className="list-decimal list-inside text-sm space-y-1">
+                    <li><strong>Gunakan Kode yang Tepat:</strong> Setiap operasi memiliki kode huruf (misal, C untuk pengumpulan dan pembuangan sludge) dan item numerik (misal, 12.1 untuk identitas tangki).</li>
+                    <li><strong>Kronologis:</strong> Semua entri harus dicatat secara berurutan berdasarkan waktu kejadian.</li>
+                    <li><strong>Tanpa Penundaan:</strong> Catat operasi segera setelah selesai.</li>
+                    <li><strong>Tanda Tangan:</strong> Setiap operasi harus ditandatangani oleh perwira yang bertanggung jawab, dan setiap halaman yang sudah terisi penuh harus ditandatangani oleh Nakhoda (Master).</li>
+                    <li><strong>Koreksi Kesalahan:</strong> Jika terjadi kesalahan, jangan dihapus atau ditimpa. Coret dengan satu garis lurus, tulis koreksi di sebelahnya, dan beri paraf.</li>
+                    <li><strong>Contoh Entri (Part I):</strong> Pembuangan 2 m³ air bilge dari Bilge Tank ke laut melalui OWS. Dicatat dengan kode D, item 15 (jumlah dibuang), 16 (posisi kapal), dan 17 (waktu).</li>
+                </ul>
               </div>
               <div className="bg-gray-50 rounded-lg p-4 ml-4 border-l-4 border-indigo-200">
-                <p className="font-bold text-gray-800">4.1.2.3. Shipboard Emergency Plans</p>
-                <p className="text-sm text-gray-700 mt-2">Kapal wajib memiliki rencana tanggap darurat:</p>
-                <ul className="list-disc list-inside mt-2 text-sm space-y-1">
-                    <li><strong>SOPEP:</strong> Rencana darurat untuk tumpahan minyak.</li>
-                    <li><strong>SMPEP:</strong> Rencana darurat untuk tumpahan zat cair berbahaya (bisa digabung dengan SOPEP).</li>
-                    <li><strong>VRP (Vessel Response Plan):</strong> Persyaratan khusus AS, lebih detail dari SOPEP.</li>
+                <p className="font-bold text-gray-800 mb-2">4.1.2.3. Shipboard Emergency Plans</p>
+                <p className="text-sm text-gray-700 mt-2">Rencana ini adalah panduan kru untuk merespons tumpahan secara cepat dan efektif. Komponen pentingnya meliputi:</p>
+                <ul className="list-disc list-inside mt-2 text-sm space-y-3">
+                    <li>
+                        <strong>SOPEP/SMPEP (Shipboard Oil/Marine Pollution Emergency Plan):</strong>
+                        <ul className="list-circle list-inside ml-4 mt-1 space-y-1">
+                            <li><strong>Prosedur Pelaporan:</strong> Siapa yang harus dihubungi (Coastal State, Port Authority, P&I Club), informasi apa yang harus diberikan, dan daftar kontak lengkap.</li>
+                            <li><strong>Langkah-langkah Pengendalian Tumpahan:</strong> Tindakan segera yang harus diambil kru untuk menghentikan atau meminimalkan tumpahan, baik dari operasi rutin (misal, bunkering) maupun insiden (kandas, tabrakan).</li>
+                            <li><strong>Koordinasi:</strong> Prosedur untuk berkoordinasi dengan otoritas darat dan tim penanggulangan tumpahan.</li>
+                            <li><strong>Lampiran (Appendices):</strong> Berisi informasi spesifik kapal seperti General Arrangement Plan, kapasitas tangki, lokasi peralatan anti-polusi (spill kits), dan diagram perpipaan.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>VRP (Vessel Response Plan):</strong>
+                        <p className="mt-1">Ini adalah persyaratan khusus untuk berlayar di perairan Amerika Serikat (di bawah OPA 90) dan lebih detail dari SOPEP.</p>
+                        <ul className="list-circle list-inside ml-4 mt-1 space-y-1">
+                            <li><strong>Qualified Individual (QI):</strong> Menunjuk individu atau perusahaan di AS yang memiliki otoritas penuh untuk mengaktifkan respons tumpahan atas nama pemilik kapal.</li>
+                            <li><strong>Kontrak OSRO & SMFF:</strong> Wajib memiliki kontrak dengan Oil Spill Response Organization (OSRO) dan Salvage and Marine Firefighting (SMFF) provider yang telah disetujui.</li>
+                            <li><strong>Worst-Case Discharge Scenarios:</strong> Rencana harus mencakup skenario tumpahan terburuk dan bagaimana menanganinya.</li>
+                            <li><strong>Drill & Exercise:</strong> Persyaratan latihan dan drill yang lebih ketat dan terjadwal.</li>
+                        </ul>
+                    </li>
                 </ul>
               </div>
               <div className="bg-gray-50 rounded-lg p-4 ml-4 border-l-4 border-indigo-200">
