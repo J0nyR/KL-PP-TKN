@@ -1,5 +1,3 @@
-"use client";
-
 import React, { useState } from 'react';
 
 const lessonPlans = [
@@ -11,7 +9,7 @@ const lessonPlans = [
     { id: 6, title: 'International Conventions', subtitle: 'Global Standards', description: 'Konvensi internasional dan peraturan nasional', duration: '2×45 menit', color: 'indigo' },
 ];
 
-export const LessonPlan = () => {
+const LessonPlan = () => {
     const [searchTerm, setSearchTerm] = useState('');
 
     const filteredLessonPlans = lessonPlans.filter(lp =>
@@ -21,40 +19,42 @@ export const LessonPlan = () => {
     );
 
     return (
-        <section id="lessonplan" className="bg-gray-50 py-8">
+        <div className="bg-gray-50 py-10">
             <div className="max-w-6xl mx-auto p-6">
-                <h3 className="text-2xl font-bold mb-6">📝 Lesson Plan</h3>
+                <h1 className="text-3xl md:text-4xl font-extrabold mb-6 text-emerald-700">Lesson Plan</h1>
 
-                <div className="mb-4">
+                <div className="mb-6">
                     <input
                         type="text"
                         id="lpSearch"
                         placeholder="🔍 Cari lesson plan..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="w-full p-3 border rounded-lg"
+                        className="w-full p-3 border rounded-lg shadow-sm"
                     />
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {filteredLessonPlans.map(lp => (
-                        <div key={lp.id} className="bg-white rounded-lg shadow p-4 hover:shadow-lg transition-shadow">
-                            <div className="flex items-center mb-3">
-                                <span className={`w-10 h-10 bg-${lp.color}-100 rounded-full flex items-center justify-center text-${lp.color}-600 font-bold mr-3`}>{lp.id}</span>
+                        <div key={lp.id} className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow flex flex-col">
+                            <div className="flex items-center mb-4">
+                                <span className={`w-12 h-12 bg-${lp.color}-100 rounded-full flex items-center justify-center text-${lp.color}-600 font-bold text-2xl mr-4`}>{lp.id}</span>
                                 <div>
-                                    <h4 className="font-semibold">{lp.title}</h4>
+                                    <h2 className="font-semibold text-lg text-gray-800">{lp.title}</h2>
                                     <p className="text-sm text-gray-600">{lp.subtitle}</p>
                                 </div>
                             </div>
-                            <p className="text-sm text-gray-700 mb-3">{lp.description}</p>
-                            <div className="flex justify-between items-center">
-                                <span className={`text-xs bg-${lp.color}-100 text-${lp.color}-700 px-2 py-1 rounded`}>{lp.duration}</span>
-                                <button className="text-emerald-600 hover:text-emerald-800 text-sm font-medium">Detail →</button>
+                            <p className="text-sm text-gray-700 mb-4 flex-grow">{lp.description}</p>
+                            <div className="flex justify-between items-center border-t pt-4 mt-4">
+                                <span className={`text-xs font-medium bg-${lp.color}-100 text-${lp.color}-800 px-2 py-1 rounded`}>{lp.duration}</span>
+                                <button className="text-emerald-600 hover:text-emerald-800 text-sm font-semibold">Lihat Detail →</button>
                             </div>
                         </div>
                     ))}
                 </div>
             </div>
-        </section>
+        </div>
     );
 };
+
+export default LessonPlan;

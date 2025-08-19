@@ -12,6 +12,7 @@ export const Header = () => {
           <a href="/#silabus" className="hover:underline">Silabus</a>
           <a href="/materi-ajar" className="hover:underline">Materi Ajar</a>
           <a href="/glosarium" className="hover:underline">Glosarium</a>
+          <a href="/lesson-plan" className="hover:underline">Lesson Plan</a>
           <a href="/#resources" className="hover:underline">Sumber Belajar</a>
         </nav>
       </div>
