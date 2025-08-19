@@ -1,6 +1,6 @@
 import React from 'react';
-import { Header } from './landing/Header';
-import { Footer } from './landing/Footer';
+import { Header } from '@/components/landing/Header';
+import { Footer } from '@/components/landing/Footer';
 import { Outlet } from 'react-router-dom';
 
 export const Layout = () => {
