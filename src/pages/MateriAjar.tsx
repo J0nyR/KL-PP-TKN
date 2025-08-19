@@ -4,9 +4,9 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/accordion";
-import { QuizModal } from "@/components/QuizModal";
-import { quizData } from "@/data/quizData";
+} from "../components/ui/accordion";
+import { QuizModal } from "../components/QuizModal";
+import { quizData } from "../data/quizData";
 
 type Quiz = {
   title: string;
