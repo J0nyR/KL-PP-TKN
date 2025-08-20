@@ -98,13 +98,15 @@ const MateriAjar = () => {
                 </div>
                 <div className="bg-gray-50 rounded-lg p-4 ml-4 border-l-4 border-blue-200">
                   <p className="font-bold text-gray-800 mb-2">4.1.1.2. Conventions and legislations adopted by various countries</p>
-                  <p className="text-sm text-gray-700">Selain MARPOL, ada konvensi internasional lain dan peraturan nasional yang penting, seperti:</p>
+                  <p className="text-sm text-gray-700 mb-4">Selain MARPOL, ada berbagai konvensi internasional dan legislasi nasional yang melengkapi kerangka hukum lingkungan maritim global. Memahami ini penting untuk kepatuhan di berbagai yurisdiksi:</p>
                   <ul className="list-disc list-inside mt-2 text-sm space-y-1">
-                      <li><strong>UNCLOS:</strong> Konvensi PBB tentang Hukum Laut yang menjadi kerangka hukum untuk semua aktivitas di lautan.</li>
-                      <li><strong>BWM Convention:</strong> Mengatur pengelolaan air ballast untuk mencegah penyebaran spesies air invasif.</li>
-                      <li><strong>AFS Convention:</strong> Mengontrol penggunaan sistem anti-fouling berbahaya pada lambung kapal.</li>
-                      <li><strong>Peraturan Nasional:</strong> Setiap negara memiliki hukum sendiri. Contoh terkenal adalah <strong>Oil Pollution Act of 1990 (OPA 90)</strong> di Amerika Serikat yang memiliki persyaratan sangat ketat.</li>
+                      <li><strong>UNCLOS (United Nations Convention on the Law of the Sea):</strong> Dikenal sebagai 'Konstitusi Lautan', UNCLOS menetapkan kerangka hukum komprehensif untuk semua aktivitas di laut, termasuk perlindungan lingkungan laut. Ini adalah dasar bagi banyak konvensi lingkungan maritim lainnya.</li>
+                      <li><strong>BWM Convention (Ballast Water Management Convention):</strong> Konvensi ini bertujuan mencegah penyebaran organisme akuatik invasif melalui air ballast kapal. Kapal diwajibkan memiliki Ballast Water Management Plan dan mengelola air ballast mereka sesuai standar tertentu, seringkali menggunakan Ballast Water Treatment System (BWTS).</li>
+                      <li><strong>AFS Convention (Anti-fouling Systems Convention):</strong> Konvensi ini melarang penggunaan senyawa organotin berbahaya dalam cat anti-fouling pada lambung kapal dan menetapkan kontrol terhadap sistem anti-fouling lainnya untuk mencegah dampak buruk pada lingkungan laut.</li>
+                      <li><strong>Peraturan Nasional (National Legislations):</strong> Banyak negara memiliki undang-undang lingkungan maritim sendiri yang bisa lebih ketat dari standar internasional. Contoh paling terkenal adalah <strong>OPA 90 (Oil Pollution Act of 1990)</strong> di Amerika Serikat, yang diberlakukan setelah tumpahan minyak Exxon Valdez. OPA 90 menetapkan tanggung jawab tak terbatas bagi pihak yang bertanggung jawab atas tumpahan minyak di perairan AS dan mewajibkan Vessel Response Plan (VRP) yang sangat detail.</li>
+                      <li><strong>Perjanjian Regional:</strong> Beberapa wilayah memiliki perjanjian lingkungan khusus, seperti direktif Uni Eropa tentang polusi kapal atau perjanjian perlindungan laut regional (misalnya, Konvensi Helsinki untuk Laut Baltik).</li>
                   </ul>
+                  <button onClick={() => openQuiz('4.1.1.2', 'Cek Pemahaman: Konvensi & Legislasi')} className="mt-2 text-sm bg-blue-100 text-blue-700 px-3 py-1 rounded hover:bg-blue-200">Cek Pemahaman</button>
                 </div>
               </AccordionContent>
             </AccordionItem>
@@ -116,12 +118,15 @@ const MateriAjar = () => {
               <AccordionContent className="pt-4 space-y-6">
                 <div className="bg-gray-50 rounded-lg p-4 ml-4 border-l-4 border-indigo-200">
                   <p className="font-bold text-gray-800">4.1.2.1. Control of discharge of oil</p>
-                  <p className="text-sm text-gray-700 mt-2">Pembuangan minyak diatur sangat ketat. Dari ruang mesin, air bilge hanya boleh dibuang jika telah diproses melalui OWS dan kandungan minyaknya di bawah 15 ppm. Di "Area Khusus" (Special Areas) seperti Laut Mediterania, aturannya lebih ketat lagi, seringkali nol pembuangan.</p>
-                  <div className="grid md:grid-cols-3 gap-3 mt-3">
-                    <div className="bg-white p-3 rounded text-center"><div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-2"><span className="text-red-600 text-xl">⚠️</span></div><p className="font-medium text-sm">15 ppm Rule</p><p className="text-xs text-gray-600">Batas maksimal kandungan minyak</p></div>
-                    <div className="bg-white p-3 rounded text-center"><div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2"><span className="text-blue-600 text-xl">🌊</span></div><p className="font-medium text-sm">Special Areas</p><p className="text-xs text-gray-600">Area khusus dengan aturan ketat</p></div>
-                    <div className="bg-white p-3 rounded text-center"><div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2"><span className="text-green-600 text-xl">🔧</span></div><p className="font-medium text-sm">OWS Equipment</p><p className="text-xs text-gray-600">Oil Water Separator</p></div>
-                  </div>
+                  <p className="text-sm text-gray-700 mt-2 mb-4">Pengendalian pembuangan minyak dari kapal adalah aspek krusial dari pencegahan polusi laut. Aturan ini sangat ketat dan bervariasi tergantung jenis minyak, lokasi geografis, dan jenis kapal:</p>
+                  <ul className="list-disc list-inside mt-2 text-sm space-y-1">
+                      <li><strong>Aturan 15 ppm:</strong> Untuk air bilge dari ruang mesin, kandungan minyak dalam air yang dibuang ke laut tidak boleh melebihi 15 parts per million (ppm). Ini dipantau oleh Oil Content Monitor (OCM) yang terintegrasi dengan Oil Water Separator (OWS). Jika batas terlampaui, pembuangan otomatis berhenti dan air dikembalikan ke tangki penampungan.</li>
+                      <li><strong>Area Khusus (Special Areas):</strong> MARPOL menetapkan 'Special Areas' (misalnya Laut Mediterania, Laut Baltik, Antartika) di mana standar pembuangan minyak jauh lebih ketat, seringkali melarang pembuangan minyak sama sekali (zero discharge) kecuali dalam kondisi sangat spesifik.</li>
+                      <li><strong>Zona Terlarang (Prohibited Zones):</strong> Area tertentu di mana pembuangan minyak dilarang sepenuhnya, biasanya di dekat pantai atau area sensitif lingkungan lainnya.</li>
+                      <li><strong>Pengecualian:</strong> Pembuangan minyak hanya diizinkan dalam situasi darurat untuk menyelamatkan nyawa di laut atau untuk mengamankan keselamatan kapal, dan harus dilaporkan segera.</li>
+                      <li><strong>Pengelolaan Sludge dan Residu Minyak:</strong> Residu minyak dari pemurnian bahan bakar atau minyak lumas (sludge) tidak boleh dibuang ke laut. Mereka harus dibakar di incinerator kapal atau dibuang ke fasilitas penerima di darat.</li>
+                  </ul>
+                  <button onClick={() => openQuiz('4.1.2.1', 'Cek Pemahaman: Pengendalian Pembuangan Minyak')} className="mt-2 text-sm bg-indigo-100 text-indigo-700 px-3 py-1 rounded hover:bg-indigo-200">Cek Pemahaman</button>
                 </div>
                 <div className="bg-gray-50 rounded-lg p-4 ml-4 border-l-4 border-indigo-200">
                   <p className="font-bold text-gray-800 mb-2">4.1.2.2. Oil Record Book (ORB)</p>
@@ -187,17 +192,25 @@ const MateriAjar = () => {
                 </div>
                 <div className="bg-gray-50 rounded-lg p-4 ml-4 border-l-4 border-indigo-200">
                   <p className="font-bold text-gray-800">4.1.2.4. Operating procedures of anti-pollution equipment</p>
-                  <p className="text-sm text-gray-700 mt-2">Awak kapal harus terlatih mengoperasikan: <strong>Oil Water Separator (OWS)</strong>, <strong>Sewage Treatment Plant (STP)</strong>, <strong>Incinerator</strong> untuk membakar limbah, dan <strong>Ballast Water Treatment System (BWTS)</strong> untuk membunuh organisme di air ballast.</p>
+                  <p className="text-sm text-gray-700 mt-2 mb-4">Awak kapal harus terlatih dalam pengoperasian dan pemeliharaan berbagai peralatan anti-polusi untuk memastikan kepatuhan dan perlindungan lingkungan:</p>
                   <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-3 mt-3">
-                    <div className="bg-white p-3 rounded text-center"><div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2"><span className="text-blue-600 text-lg">🔄</span></div><p className="font-medium text-sm">Oil Water Separator</p><p className="text-xs text-gray-600">Pemisah minyak-air</p></div>
-                    <div className="bg-white p-3 rounded text-center"><div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2"><span className="text-green-600 text-lg">📊</span></div><p className="font-medium text-sm">Oil Content Monitor</p><p className="text-xs text-gray-600">Monitor kandungan minyak</p></div>
-                    <div className="bg-white p-3 rounded text-center"><div className="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-2"><span className="text-yellow-600 text-lg">🗂️</span></div><p className="font-medium text-sm">Sludge Tank</p><p className="text-xs text-gray-600">Tangki lumpur minyak</p></div>
-                    <div className="bg-white p-3 rounded text-center"><div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-2"><span className="text-purple-600 text-lg">⚙️</span></div><p className="font-medium text-sm">Incinerator</p><p className="text-xs text-gray-600">Insinerator limbah</p></div>
+                    <div className="bg-white p-3 rounded text-center"><div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2"><span className="text-blue-600 text-lg">🔄</span></div><p className="font-medium text-sm">Oil Water Separator (OWS)</p><p className="text-xs text-gray-600">Memisahkan minyak dari air bilge hingga &lt;15 ppm. Terintegrasi dengan Oil Content Monitor (OCM) yang otomatis menghentikan pembuangan jika batas terlampaui.</p></div>
+                    <div className="bg-white p-3 rounded text-center"><div className="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2"><span className="text-green-600 text-lg">🚽</span></div><p className="font-medium text-sm">Sewage Treatment Plant (STP)</p><p className="text-xs text-gray-600">Mengolah limbah cair (black & grey water) dari toilet dan fasilitas sanitasi. Beberapa dilengkapi 'comminutor' untuk menghancurkan padatan.</p></div>
+                    <div className="bg-white p-3 rounded text-center"><div className="w-10 h-10 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-2"><span className="text-yellow-600 text-lg">🔥</span></div><p className="font-medium text-sm">Incinerator</p><p className="text-xs text-gray-600">Membakar limbah padat (kertas, kain, sisa makanan) dan residu minyak (sludge) yang tidak dapat dibuang ke laut. Emisi gas buang harus memenuhi standar Annex VI.</p></div>
+                    <div className="bg-white p-3 rounded text-center"><div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-2"><span className="text-purple-600 text-lg">💧</span></div><p className="font-medium text-sm">Ballast Water Treatment System (BWTS)</p><p className="text-xs text-gray-600">Mengolah air ballast untuk membunuh atau menonaktifkan organisme hidup, mencegah penyebaran spesies invasif antar ekosistem laut.</p></div>
                   </div>
+                  <button onClick={() => openQuiz('4.1.2.4', 'Cek Pemahaman: Peralatan Anti-Polusi')} className="mt-2 text-sm bg-indigo-100 text-indigo-700 px-3 py-1 rounded hover:bg-indigo-200">Cek Pemahaman</button>
                 </div>
                 <div className="bg-gray-50 rounded-lg p-4 ml-4 border-l-4 border-indigo-200">
                   <p className="font-bold text-gray-800">4.1.2.5. Other Management Plans</p>
-                  <p className="text-sm text-gray-700 mt-2">Kapal juga harus memiliki dan menerapkan rencana pengelolaan lain seperti <strong>VOC Management Plan</strong> (untuk tanker), <strong>Garbage Management Plan</strong>, dan <strong>Ballast Water Management Plan</strong>.</p>
+                  <p className="text-sm text-gray-700 mt-2 mb-4">Selain rencana darurat, kapal juga diwajibkan memiliki dan menerapkan berbagai rencana pengelolaan lain untuk memastikan operasi yang ramah lingkungan:</p>
+                  <ul className="list-disc list-inside mt-2 text-sm space-y-1">
+                      <li><strong>VOC Management Plan (Volatile Organic Compound Management Plan):</strong> Wajib untuk kapal tanker minyak tertentu. Bertujuan untuk mengurangi emisi senyawa organik volatil (VOC) yang berasal dari kargo minyak mentah selama pemuatan, pelayaran, dan pembongkaran.</li>
+                      <li><strong>Garbage Management Plan:</strong> Diwajibkan oleh MARPOL Annex V. Merinci prosedur untuk pengumpulan, penyimpanan, pemrosesan, dan pembuangan berbagai jenis sampah yang dihasilkan di kapal. Juga mewajibkan pencatatan di Garbage Record Book.</li>
+                      <li><strong>Ballast Water Management Plan:</strong> Diwajibkan oleh BWM Convention. Merinci prosedur untuk pengelolaan air ballast, termasuk pertukaran air ballast atau pengolahan menggunakan BWTS, serta pencatatan yang relevan.</li>
+                      <li><strong>Anti-fouling Systems (AFS):</strong> Meskipun bukan 'plan' dalam arti dokumen, kepatuhan terhadap AFS Convention sangat penting. Ini mengatur penggunaan cat anti-fouling pada lambung kapal untuk mencegah pertumbuhan organisme laut, dengan melarang zat-zat berbahaya tertentu.</li>
+                  </ul>
+                  <button onClick={() => openQuiz('4.1.2.5', 'Cek Pemahaman: Rencana Manajemen Lain')} className="mt-2 text-sm bg-indigo-100 text-indigo-700 px-3 py-1 rounded hover:bg-indigo-200">Cek Pemahaman</button>
                 </div>
               </AccordionContent>
             </AccordionItem>
@@ -209,13 +222,16 @@ const MateriAjar = () => {
               <AccordionContent className="pt-4 space-y-6">
                 <div className="bg-gray-50 rounded-lg p-4 ml-4 border-l-4 border-green-200">
                   <p className="font-bold text-gray-800">4.1.3.1. Proactive measures to protect the marine environment</p>
-                  <p className="text-sm text-gray-700 mt-2">Kepatuhan bukan hanya tentang mengikuti aturan, tetapi juga tentang menciptakan budaya peduli lingkungan. Langkah-langkah proaktif meliputi:</p>
+                  <p className="text-sm text-gray-700 mt-2 mb-4">Langkah-langkah proaktif melampaui sekadar kepatuhan regulasi; ini adalah tentang membangun budaya keselamatan dan lingkungan yang kuat di atas kapal. Beberapa tindakan kunci meliputi:</p>
                   <ul className="list-disc list-inside mt-2 text-sm space-y-1">
-                      <li><strong>Pelatihan dan Latihan Reguler:</strong> Memastikan semua kru memahami prosedur dan dapat merespons keadaan darurat dengan benar.</li>
-                      <li><strong>Perawatan Terencana:</strong> Menjaga semua peralatan, terutama peralatan pencegahan polusi, dalam kondisi kerja yang optimal.</li>
-                      <li><strong>Perencanaan Operasi:</strong> Merencanakan operasi seperti bunkering atau transfer kargo dengan cermat untuk meminimalkan risiko tumpahan.</li>
-                      <li><strong>Kesadaran dan Kepemimpinan:</strong> Mendorong kesadaran lingkungan di antara semua kru, dipimpin oleh perwira senior.</li>
+                      <li><strong>Pelatihan dan Latihan Reguler:</strong> Melakukan drill dan latihan darurat secara berkala (misalnya, tumpahan minyak, kebakaran) untuk memastikan semua kru memahami peran dan prosedur mereka, serta dapat merespons dengan cepat dan efektif. Pelatihan juga mencakup kesadaran lingkungan dan penggunaan peralatan.</li>
+                      <li><strong>Perawatan Terencana (Planned Maintenance System - PMS):</strong> Menjaga semua peralatan kapal, terutama yang terkait dengan pencegahan polusi (OWS, STP, incinerator), dalam kondisi kerja optimal melalui jadwal perawatan yang ketat. Ini mencegah kegagalan peralatan yang dapat menyebabkan polusi.</li>
+                      <li><strong>Perencanaan Operasi yang Cermat:</strong> Merencanakan setiap operasi (misalnya, bunkering, transfer kargo, pembersihan tangki) dengan detail untuk mengidentifikasi dan memitigasi potensi risiko polusi. Ini termasuk penggunaan checklist, pengawasan ketat, dan komunikasi yang jelas.</li>
+                      <li><strong>Kesadaran dan Kepemimpinan Lingkungan:</strong> Mendorong semua kru untuk memiliki 'budaya peduli lingkungan' di mana setiap individu merasa bertanggung jawab. Kepemimpinan dari Nakhoda dan perwira senior sangat penting dalam menetapkan standar dan memberikan contoh.</li>
+                      <li><strong>Pelaporan Near Misses (Nyaris Celaka):</strong> Mendorong pelaporan insiden 'nyaris celaka' yang tidak menyebabkan polusi tetapi berpotensi. Analisis insiden ini dapat mengungkap kelemahan sistem dan memungkinkan perbaikan proaktif.</li>
+                      <li><strong>Sistem Manajemen Lingkungan (Environmental Management System - EMS):</strong> Implementasi EMS (misalnya, sesuai ISO 14001) membantu kapal mengelola dampak lingkungan secara sistematis, menetapkan tujuan, memantau kinerja, dan mencapai perbaikan berkelanjutan.</li>
                   </ul>
+                  <button onClick={() => openQuiz('4.1.3.1', 'Cek Pemahaman: Tindakan Proaktif')} className="mt-2 text-sm bg-green-100 text-green-700 px-3 py-1 rounded hover:bg-green-200">Cek Pemahaman</button>
                 </div>
               </AccordionContent>
             </AccordionItem>
