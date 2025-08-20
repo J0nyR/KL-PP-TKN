@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
   Accordion,
   AccordionContent,
@@ -7,6 +8,7 @@ import {
 } from "../components/ui/accordion";
 import { QuizModal } from "../components/QuizModal";
 import { quizData } from "../data/quizData";
+import { lessonPlanDetails } from "../data/lessonPlanDetails"; // Import lessonPlanDetails
 
 type Quiz = {
   title: string;
@@ -15,12 +17,34 @@ type Quiz = {
 
 const MateriAjar = () => {
   const [activeQuiz, setActiveQuiz] = useState<Quiz | null>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [activeAccordionItems, setActiveAccordionItems] = useState<string[]>(["item-1", "item-2"]); // State for active accordions
+
+  useEffect(() => {
+    const lpId = searchParams.get('lpId');
+    if (lpId) {
+      // If a lesson plan ID is present, ensure the 'lesson-plan-detail' accordion is open
+      setActiveAccordionItems(prev => {
+        if (!prev.includes('lesson-plan-detail')) {
+          return [...prev, 'lesson-plan-detail'];
+        }
+        return prev;
+      });
+      // Optionally, scroll to the new accordion item
+      setTimeout(() => {
+        document.getElementById('lesson-plan-detail-accordion')?.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+  }, [searchParams]);
 
   const openQuiz = (topicId: string, title: string) => {
     if (quizData[topicId]) {
       setActiveQuiz({ title, questions: quizData[topicId] });
     }
   };
+
+  const lpId = searchParams.get('lpId');
+  const currentLessonPlanDetail = lpId ? lessonPlanDetails[parseInt(lpId)] : null;
 
   return (
     <>
@@ -40,7 +64,20 @@ const MateriAjar = () => {
             <p className="text-emerald-700">Memastikan kepatuhan terhadap pencegahan polusi lingkungan laut.</p>
           </div>
 
-          <Accordion type="multiple" defaultValue={["item-1", "item-2"]} className="w-full space-y-4">
+          <Accordion type="multiple" value={activeAccordionItems} onValueChange={setActiveAccordionItems} className="w-full space-y-4">
+            {currentLessonPlanDetail && (
+              <AccordionItem value="lesson-plan-detail" id="lesson-plan-detail-accordion">
+                <AccordionTrigger className="font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 p-4 rounded-lg text-left">
+                  Detail Lesson Plan: {currentLessonPlanDetail.title}
+                </AccordionTrigger>
+                <AccordionContent className="pt-4 space-y-6">
+                  <div className="bg-gray-50 rounded-lg p-4 ml-4 border-l-4 border-emerald-200">
+                    <div dangerouslySetInnerHTML={{ __html: currentLessonPlanDetail.content }} />
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            )}
+
             <AccordionItem value="item-1">
               <AccordionTrigger className="font-semibold text-blue-800 bg-blue-50 hover:bg-blue-100 p-4 rounded-lg text-left">
                 4.1.1. PRECAUTIONS TO BE TAKEN TO PREVENT POLLUTION OF THE MARINE ENVIRONMENT REQUIREMENTS

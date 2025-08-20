@@ -7,7 +7,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import MateriAjar from "./pages/MateriAjar";
 import Glosarium from "./pages/Glosarium";
-import LessonPlan from "./pages/LessonPlan";
+import LessonPlan from "./pages/LessonPlan"; // Import LessonPlan
 import { Layout } from "./components/Layout";
 
 const queryClient = new QueryClient();
