@@ -8,7 +8,8 @@ import NotFound from "./pages/NotFound";
 import MateriAjar from "./pages/MateriAjar";
 import Glosarium from "./pages/Glosarium";
 import LessonPlan from "./pages/LessonPlan";
-import Sumatif from "./pages/Sumatif"; // Import Sumatif
+import Sumatif from "./pages/Sumatif";
+import Silabus from "./pages/Silabus"; // Import Silabus
 import { Layout } from "./components/Layout";
 
 const queryClient = new QueryClient();
@@ -25,7 +26,8 @@ const App = () => (
             <Route path="/materi-ajar" element={<MateriAjar />} />
             <Route path="/glosarium" element={<Glosarium />} />
             <Route path="/lesson-plan" element={<LessonPlan />} />
-            <Route path="/sumatif" element={<Sumatif />} /> {/* Add Sumatif route */}
+            <Route path="/sumatif" element={<Sumatif />} />
+            <Route path="/silabus" element={<Silabus />} /> {/* Add Silabus route */}
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Route>

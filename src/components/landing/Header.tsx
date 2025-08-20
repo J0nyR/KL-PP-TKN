@@ -8,12 +8,12 @@ export const Header = () => {
           <a href="/">🌊 Environment Awareness & Pollution Prevention</a>
         </h1>
         <nav className="text-sm md:text-base space-x-3">
-          <a href="/#home" className="hover:underline">Beranda</a>
-          <a href="/#silabus" className="hover:underline">Silabus</a>
+          <a href="/" className="hover:underline">Beranda</a> {/* Link to root for Beranda */}
+          <a href="/silabus" className="hover:underline">Silabus</a> {/* Link to new Silabus page */}
           <a href="/materi-ajar" className="hover:underline">Materi Ajar</a>
           <a href="/glosarium" className="hover:underline">Glosarium</a>
           <a href="/lesson-plan" className="hover:underline">Lesson Plan</a>
-          <a href="/sumatif" className="hover:underline">Sumatif</a> {/* Add Sumatif link */}
+          <a href="/sumatif" className="hover:underline">Pertanyaan Essay</a> {/* Updated text */}
           <a href="/#resources" className="hover:underline">Sumber Belajar</a>
         </nav>
       </div>

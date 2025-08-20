@@ -12,7 +12,7 @@ const Sumatif = () => {
 
   return (
     <div className="max-w-6xl mx-auto p-6 py-10">
-      <h1 className="text-3xl md:text-4xl font-extrabold mb-6 text-emerald-700">Ujian Sumatif</h1>
+      <h1 className="text-3xl md:text-4xl font-extrabold mb-6 text-emerald-700">Pertanyaan Essay</h1>
       <p className="text-gray-700 mb-6">Uji pemahaman Anda dengan 100 soal komprehensif dari semua sub-topik materi ajar.</p>
 
       <div className="mb-6">

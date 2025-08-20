@@ -15,7 +15,7 @@ const syllabusData = [
     { meeting: '18', topic: 'UAS', subtopic: 'Ujian Akhir Semester', duration: '2×45 menit', method: 'Tes Komprehensif' },
 ];
 
-export const Syllabus = () => {
+const Silabus = () => { // Renamed from Syllabus to Silabus
     const tableRef = useRef<HTMLTableElement>(null);
 
     const exportTableToCSV = (filename: string) => {
@@ -36,7 +36,7 @@ export const Syllabus = () => {
     };
 
     return (
-        <section id="silabus" className="max-w-6xl mx-auto p-6">
+        <section id="silabus" className="max-w-6xl mx-auto p-6 py-10"> {/* Added py-10 for spacing */}
             <div className="flex items-center justify-between mb-6">
                 <h3 className="text-2xl font-bold">📘 Silabus (18 Pertemuan)</h3>
                 <div className="space-x-2">
@@ -71,3 +71,5 @@ export const Syllabus = () => {
         </section>
     );
 };
+
+export default Silabus;
