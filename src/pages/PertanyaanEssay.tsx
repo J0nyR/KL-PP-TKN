@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { sumatifQuizData } from '../data/sumatifQuizData';
 
-const Sumatif = () => {
+const PertanyaanEssay = () => {
   const [visibleAnswer, setVisibleAnswer] = useState<number | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
 
@@ -52,4 +52,4 @@ const Sumatif = () => {
   );
 };
 
-export default Sumatif;
+export default PertanyaanEssay;

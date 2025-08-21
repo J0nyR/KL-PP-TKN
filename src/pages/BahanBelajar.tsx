@@ -30,17 +30,6 @@ const BahanBelajar = () => {
           <p className="text-emerald-600 hover:text-emerald-800 text-sm font-semibold">Lihat Glosarium →</p>
         </Link>
 
-        <Link to="/bahan-belajar/pertanyaan-essay" className="block bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
-          <div className="flex items-center mb-4">
-            <span className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600 text-2xl mr-4">📝</span>
-            <div>
-              <h2 className="font-semibold text-xl text-gray-800">Pertanyaan Essay</h2>
-              <p className="text-sm text-gray-600">Uji pemahaman dengan soal-soal komprehensif.</p>
-            </div>
-          </div>
-          <p className="text-emerald-600 hover:text-emerald-800 text-sm font-semibold">Mulai Ujian →</p>
-        </Link>
-
         <Link to="/bahan-belajar/sumber-belajar" className="block bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
           <div className="flex items-center mb-4">
             <span className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center text-orange-600 text-2xl mr-4">💡</span>
