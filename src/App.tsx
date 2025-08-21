@@ -9,6 +9,7 @@ import MateriAjar from "./pages/MateriAjar";
 import Glosarium from "./pages/Glosarium";
 import LessonPlan from "./pages/LessonPlan";
 import Sumatif from "./pages/Sumatif";
+import PerangkatGuru from "./pages/PerangkatGuru"; // Import PerangkatGuru
 import Silabus from "./pages/Silabus"; // Import Silabus
 import { Layout } from "./components/Layout";
 
@@ -25,9 +26,13 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/materi-ajar" element={<MateriAjar />} />
             <Route path="/glosarium" element={<Glosarium />} />
-            <Route path="/lesson-plan" element={<LessonPlan />} />
             <Route path="/sumatif" element={<Sumatif />} />
-            <Route path="/silabus" element={<Silabus />} /> {/* Add Silabus route */}
+            
+            {/* Nested routes for Perangkat Guru */}
+            <Route path="/perangkat-guru" element={<PerangkatGuru />} />
+            <Route path="/perangkat-guru/silabus" element={<Silabus />} />
+            <Route path="/perangkat-guru/lesson-plan" element={<LessonPlan />} />
+
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Route>
