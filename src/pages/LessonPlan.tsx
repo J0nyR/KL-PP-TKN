@@ -48,7 +48,7 @@ const LessonPlan = () => {
                             <p className="text-sm text-gray-700 mb-4 flex-grow">{lp.description}</p>
                             <div className="flex justify-between items-center border-t pt-4 mt-4">
                                 <span className={`text-xs font-medium bg-${lp.color}-100 text-${lp.color}-800 px-2 py-1 rounded`}>{lp.duration}</span>
-                                <Link to={`/materi-ajar?lpId=${lp.id}`} className="text-emerald-600 hover:text-emerald-800 text-sm font-semibold">Lihat Detail →</Link>
+                                <Link to={`/bahan-belajar/materi-ajar?lpId=${lp.id}`} className="text-emerald-600 hover:text-emerald-800 text-sm font-semibold">Lihat Detail →</Link>
                             </div>
                         </div>
                     ))}

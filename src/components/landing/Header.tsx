@@ -10,11 +10,8 @@ export const Header = () => {
         </h1>
         <nav className="text-sm md:text-base space-x-3">
           <Link to="/" className="hover:underline">Beranda</Link>
-          <Link to="/perangkat-guru" className="hover:underline">Perangkat Guru</Link> {/* New link to Perangkat Guru */}
-          <Link to="/materi-ajar" className="hover:underline">Materi Ajar</Link>
-          <Link to="/glosarium" className="hover:underline">Glosarium</Link>
-          <Link to="/sumatif" className="hover:underline">Pertanyaan Essay</Link>
-          <a href="/#resources" className="hover:underline">Sumber Belajar</a>
+          <Link to="/perangkat-guru" className="hover:underline">Perangkat Guru</Link>
+          <Link to="/bahan-belajar" className="hover:underline">Bahan Belajar</Link> {/* New link to Bahan Belajar */}
         </nav>
       </div>
     </header>

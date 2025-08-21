@@ -9,8 +9,10 @@ import MateriAjar from "./pages/MateriAjar";
 import Glosarium from "./pages/Glosarium";
 import LessonPlan from "./pages/LessonPlan";
 import Sumatif from "./pages/Sumatif";
-import PerangkatGuru from "./pages/PerangkatGuru"; // Import PerangkatGuru
-import Silabus from "./pages/Silabus"; // Import Silabus
+import PerangkatGuru from "./pages/PerangkatGuru";
+import Silabus from "./pages/Silabus";
+import BahanBelajar from "./pages/BahanBelajar"; // Import BahanBelajar
+import SumberBelajar from "./pages/SumberBelajar"; // Import SumberBelajar
 import { Layout } from "./components/Layout";
 
 const queryClient = new QueryClient();
@@ -24,14 +26,16 @@ const App = () => (
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Index />} />
-            <Route path="/materi-ajar" element={<MateriAjar />} />
-            <Route path="/glosarium" element={<Glosarium />} />
-            <Route path="/sumatif" element={<Sumatif />} />
-            
-            {/* Nested routes for Perangkat Guru */}
             <Route path="/perangkat-guru" element={<PerangkatGuru />} />
             <Route path="/perangkat-guru/silabus" element={<Silabus />} />
             <Route path="/perangkat-guru/lesson-plan" element={<LessonPlan />} />
+
+            {/* Nested routes for Bahan Belajar */}
+            <Route path="/bahan-belajar" element={<BahanBelajar />} />
+            <Route path="/bahan-belajar/materi-ajar" element={<MateriAjar />} />
+            <Route path="/bahan-belajar/glosarium" element={<Glosarium />} />
+            <Route path="/bahan-belajar/pertanyaan-essay" element={<Sumatif />} /> {/* Renamed Sumatif route */}
+            <Route path="/bahan-belajar/sumber-belajar" element={<SumberBelajar />} />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
