@@ -72,6 +72,12 @@ const MateriAjar = () => {
                 </AccordionTrigger>
                 <AccordionContent className="pt-4 space-y-6">
                   <div className="bg-gray-50 rounded-lg p-4 ml-4 border-l-4 border-emerald-200">
+                    {currentLessonPlanDetail.professionalDetails?.map((detail, index) => (
+                      <div key={index} className="mb-4 last:mb-0">
+                        <h4 className="font-semibold text-gray-800 mb-2">{detail.heading}</h4>
+                        <div dangerouslySetInnerHTML={{ __html: detail.content }} />
+                      </div>
+                    ))}
                     <div dangerouslySetInnerHTML={{ __html: currentLessonPlanDetail.content }} />
                   </div>
                 </AccordionContent>
