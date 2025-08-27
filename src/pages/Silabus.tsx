@@ -1,6 +1,13 @@
 "use client";
 
 import React, { useState, useRef } from 'react';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "../components/ui/accordion"; // Import Accordion components
+import { professionalSyllabusData } from '../data/professionalSyllabusData'; // Import new data
 
 const syllabusData = [
     { meeting: '1-2', topic: 'MARPOL 73/78 Annex I', subtopic: 'Oil Pollution Prevention', duration: '4×45 menit', method: 'Ceramah, Diskusi, Studi Kasus' },
@@ -15,7 +22,7 @@ const syllabusData = [
     { meeting: '18', topic: 'UAS', subtopic: 'Ujian Akhir Semester', duration: '2×45 menit', method: 'Tes Komprehensif' },
 ];
 
-const Silabus = () => { // Renamed from Syllabus to Silabus
+const Silabus = () => {
     const tableRef = useRef<HTMLTableElement>(null);
 
     const exportTableToCSV = (filename: string) => {
@@ -36,7 +43,7 @@ const Silabus = () => { // Renamed from Syllabus to Silabus
     };
 
     return (
-        <section id="silabus" className="max-w-6xl mx-auto p-6 py-10"> {/* Added py-10 for spacing */}
+        <section id="silabus" className="max-w-6xl mx-auto p-6 py-10">
             <div className="flex items-center justify-between mb-6">
                 <h3 className="text-2xl font-bold">📘 Silabus (18 Pertemuan)</h3>
                 <div className="space-x-2">
@@ -44,7 +51,7 @@ const Silabus = () => { // Renamed from Syllabus to Silabus
                 </div>
             </div>
 
-            <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+            <div className="bg-white rounded-lg shadow-lg overflow-hidden mb-10"> {/* Added mb-10 for spacing */}
                 <table ref={tableRef} className="w-full">
                     <thead className="bg-emerald-600 text-white">
                         <tr>
@@ -67,6 +74,25 @@ const Silabus = () => { // Renamed from Syllabus to Silabus
                         ))}
                     </tbody>
                 </table>
+            </div>
+
+            {/* New section for Professional Syllabus Data */}
+            <div className="bg-white rounded-lg shadow-lg p-6">
+                <h3 className="text-2xl font-bold mb-6 text-emerald-700">{professionalSyllabusData.title}</h3>
+                <Accordion type="multiple" className="w-full space-y-4">
+                    {professionalSyllabusData.sections.map((section, index) => (
+                        <AccordionItem key={index} value={`prof-syllabus-item-${index}`}>
+                            <AccordionTrigger className="font-semibold text-gray-800 bg-gray-50 hover:bg-gray-100 p-4 rounded-lg text-left">
+                                {section.heading}
+                            </AccordionTrigger>
+                            <AccordionContent className="pt-4">
+                                <div className="bg-gray-50 rounded-lg p-4 ml-4 border-l-4 border-gray-200">
+                                    <div dangerouslySetInnerHTML={{ __html: section.content }} />
+                                </div>
+                            </AccordionContent>
+                        </AccordionItem>
+                    ))}
+                </Accordion>
             </div>
         </section>
     );

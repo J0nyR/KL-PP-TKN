@@ -1,5 +1,12 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom'; // Import Link from react-router-dom
+import { Link } from 'react-router-dom';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "../components/ui/accordion"; // Import Accordion components
+import { professionalLessonPlanOverview } from '../data/professionalLessonPlanOverview'; // Import new data
 
 const lessonPlans = [
     { id: 1, title: 'MARPOL Annex I', subtitle: 'Oil Pollution Prevention', description: 'Memahami pencegahan polusi minyak dari kapal sesuai MARPOL 73/78 Annex I', duration: '2×45 menit', color: 'red' },
@@ -35,7 +42,7 @@ const LessonPlan = () => {
                     />
                 </div>
 
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10"> {/* Added mb-10 for spacing */}
                     {filteredLessonPlans.map(lp => (
                         <div key={lp.id} className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow flex flex-col">
                             <div className="flex items-center mb-4">
@@ -52,6 +59,25 @@ const LessonPlan = () => {
                             </div>
                         </div>
                     ))}
+                </div>
+
+                {/* New section for Professional Lesson Plan Overview */}
+                <div className="bg-white rounded-lg shadow-lg p-6">
+                    <h3 className="text-2xl font-bold mb-6 text-emerald-700">{professionalLessonPlanOverview.title}</h3>
+                    <Accordion type="multiple" className="w-full space-y-4">
+                        {professionalLessonPlanOverview.sections.map((section, index) => (
+                            <AccordionItem key={index} value={`prof-lp-item-${index}`}>
+                                <AccordionTrigger className="font-semibold text-gray-800 bg-gray-50 hover:bg-gray-100 p-4 rounded-lg text-left">
+                                    {section.heading}
+                                </AccordionTrigger>
+                                <AccordionContent className="pt-4">
+                                    <div className="bg-gray-50 rounded-lg p-4 ml-4 border-l-4 border-gray-200">
+                                        <div dangerouslySetInnerHTML={{ __html: section.content }} />
+                                    </div>
+                                </AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
                 </div>
             </div>
         </div>
